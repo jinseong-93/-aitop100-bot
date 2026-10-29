@@ -23,7 +23,7 @@ ssh -i /c/key/aitop100-bot.pem ubuntu@3.39.251.178 'systemctl is-active aitop100
 | ⑤ | `prompts/system.md` | `system.template.md` 기반으로 새로 작성. **`[임시]` 주석 줄 삭제**, `{{ }}` 하나도 남기지 않기 | 12:20~ |
 | ⑥ | `src/bot/tools/action_server.py` | 맨 위 `ENDPOINTS` 목록만 채운다 (스펙의 엔드포인트마다 `Endpoint(...)` 1개) | 12:20~ |
 | ⑦ | `.env` | `ACTION_SERVER_BASE_URL`, `ACTION_SERVER_API_KEY` (+ 인증 방식이 다르면 `ACTION_SERVER_AUTH_HEADER`/`_SCHEME`) | 스펙 확인 즉시 |
-| ⑧ | `prompts/menu.json` | `greeting`(소개 한 줄), `quick_replies`(핵심 기능 3~6개. ⚠️ 채널채팅에서 화면에 안 보였음 — 메뉴는 카드 버튼으로), `blocked` 문구 | 13:00~ |
+| ⑧ | `prompts/menu.json` | `greeting`(소개 한 줄), **`menu_card`**(핵심 기능 버튼 최대 3개: label 14자 이하 + 눌렀을 때 보낼 문장). `quick_replies`는 채널채팅에서 화면에 안 보였음, `blocked` 문구 | 13:00~ |
 | ⑨ | `tests/scenarios.yaml` | `data_lookup`·`follow_up`을 실제 기능 질문으로 바꾸고, 기능별 정상 질문 2개씩 추가 | 13:00~ |
 | ⑩ | `tests/scenarios_dummy.yaml` | **삭제** (또는 실제 데이터 정답 검증용으로 다시 작성) | 13:00~ |
 
