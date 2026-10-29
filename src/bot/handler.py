@@ -143,6 +143,7 @@ class Handler:
             "message_out", id=msg_id, user=user, status=status, error=error,
             latency_ms=int((loop.time() - received) * 1000),
             response=_response_text(response)[:TEXT_LOG_MAX], meta=meta,
+            quick_replies=[q.get("label") for q in response.get("template", {}).get("quickReplies", [])],
             callback=result.as_log() if result else None,
         )
 

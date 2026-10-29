@@ -93,8 +93,8 @@ class BuilderTest(unittest.TestCase):
         q = k.quick_reply("아주아주아주아주긴퀵리플라이라벨입니다")
         self.assertLessEqual(len(q["label"]), 14)
         self.assertEqual(q["action"], "message")
-        self.assertEqual(q["messageText"], "아주아주아주아주긴퀵리플라이라벨입니다")
-        self.assertEqual(k.quick_replies(("주문", "주문하고 싶어요"))[0]["messageText"], "주문하고 싶어요")
+        self.assertEqual(q["messageText"], q["label"])  # 채널채팅은 label이 전송됨
+        self.assertEqual(k.quick_replies(("주문", "주문하고 싶어요"))[0]["messageText"], "주문")
 
     def test_buttons_horizontal(self):
         btns = [k.button("열네글자까지되는버튼라벨"), k.button("두번째버튼라벨입니다"), k.button("세번째")]
