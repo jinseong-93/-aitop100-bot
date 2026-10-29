@@ -24,6 +24,7 @@ from .eventlog import EventLog
 from .handler import Handler
 from .kakao import KakaoClient
 from .menu import Menu, load_menu
+from .ratelimit import RateLimiter
 
 EXIT_FATAL_CLOSE = 2
 HEALTH_INTERVAL_SEC = 30
@@ -91,6 +92,7 @@ async def _amain(cfg: Config, menu: Menu) -> None:
         guard=bundle.guard,
         max_concurrency=cfg.max_concurrency,
         deadline_sec=cfg.response_deadline_sec,
+        limiter=RateLimiter(cfg.rate_user_max, cfg.rate_user_window_sec, cfg.rate_daily_max),
     )
     gateway = Gateway(cfg.bot_token, handler.on_dispatch)
     events.write("startup", config=repr(cfg),

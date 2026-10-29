@@ -12,9 +12,10 @@ from bot.guard import Guard, InputCheck
 from bot.handler import Handler
 from bot.kakao import CallbackResult
 from bot.menu import Menu
+from bot.ratelimit import DAILY, USER, RateLimiter
 
 MENU = Menu(greeting="안녕", fallback_timeout="TIMEOUT", fallback_error="ERROR", blocked="BLOCKED",
-            quick_replies=kakao.quick_replies("도움말"))
+            rate_limited="SLOW", daily_limited="DAILY", quick_replies=kakao.quick_replies("도움말"))
 
 
 class FakeClient:
@@ -176,6 +177,25 @@ class HandlerTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.client.texts(), ["안녕"])
         self.assertEqual(self.client.calls[0][0], "cbj")
         self.assertEqual(len(self.events_of("greet")), 1)
+
+    async def test_rate_limit_user(self):
+        agent = FakeAgent()
+        h = self.make(agent, limiter=RateLimiter(user_max=2, user_window_sec=600, daily_max=0))
+        for i in range(4):
+            h.on_dispatch(msg(i, "u1"))
+        h.on_dispatch(msg(9, "u2"))  # 다른 사용자는 영향 없음
+        await self.drain(h)
+        self.assertEqual(sorted(self.client.texts()), sorted(["A:hi", "A:hi", "SLOW", "SLOW", "A:hi"]))
+        self.assertEqual(len(agent.log), 6)  # LLM 호출은 허용된 3건만 (start/end 2개씩)
+        self.assertEqual(sum(e["status"] == "rate_limited_user" for e in self.events_of("message_out")), 2)
+
+    async def test_rate_limit_daily(self):
+        h = self.make(limiter=RateLimiter(user_max=0, daily_max=2))
+        for i in range(4):
+            h.on_dispatch(msg(i, f"u{i}"))
+        await self.drain(h)
+        self.assertEqual(self.client.texts().count("DAILY"), 2)
+        self.assertEqual(len(self.events_of("limit")), 1)  # 알림용 이벤트는 하루 1회
 
     async def test_dispatch_never_raises(self):
         h = self.make()

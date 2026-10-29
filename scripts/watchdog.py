@@ -98,11 +98,25 @@ def recent_failures(log_dir: Path) -> list[str]:
             key = f"callback {cb.get('category')} {cb.get('code') or cb.get('status')}"
             reasons[key] = reasons.get(key, 0) + 1
     out = []
+    if any(_recent_daily_limit(lines, now)):
+        out.append("하루 메시지 상한(RATE_DAILY_MAX) 도달 — 이후 메시지는 안내 문구로만 응답 중 (남용 또는 대량 평가 의심)")
     bad = failed + cb_failed
     if total and bad >= ERROR_MIN_COUNT and bad / total >= ERROR_MIN_RATIO:
         top = max(reasons, key=reasons.get) if reasons else "?"
         out.append(f"최근 {ERROR_WINDOW_SEC // 60}분 답변 {total}건 중 실패 {bad}건 (주 원인: {top})")
     return out
+
+
+def _recent_daily_limit(lines: list[str], now: datetime):
+    for line in lines:
+        if '"limit"' not in line:
+            continue
+        try:
+            e = json.loads(line)
+            if e.get("type") == "limit" and (now - datetime.fromisoformat(e["ts"])).total_seconds() < ERROR_WINDOW_SEC:
+                yield True
+        except (ValueError, KeyError, TypeError):
+            continue
 
 
 def diagnose(log_dir: Path) -> list[str]:

@@ -40,6 +40,9 @@ class Config:
     log_dir: Path
     max_concurrency: int
     response_deadline_sec: float
+    rate_user_max: int           # 사용자별 window 안 최대 메시지 (0=무제한)
+    rate_user_window_sec: int
+    rate_daily_max: int          # 하루(KST) 전체 최대 메시지 (0=무제한)
     # LLM
     llm_provider: str            # anthropic | echo
     llm_model: str
@@ -66,6 +69,7 @@ class Config:
             f"Config(bot_token={mask(self.bot_token)}, log_dir={self.log_dir}, "
             f"max_concurrency={self.max_concurrency}, "
             f"response_deadline_sec={self.response_deadline_sec}, "
+            f"rate={self.rate_user_max}/{self.rate_user_window_sec}s daily={self.rate_daily_max}, "
             f"llm={self.llm_provider}/{self.llm_model} effort={self.llm_effort} "
             f"key={mask(self.llm_api_key)} fallback={self.llm_fallback}, "
             f"knowledge={self.knowledge_dir.name}, memory_turns={self.memory_turns}, "
@@ -117,6 +121,9 @@ def load_config(env_file: Path | None = None, *, require_bot_token: bool = True)
         log_dir=_path("LOG_DIR", "logs"),
         max_concurrency=_int("MAX_CONCURRENCY", 8),
         response_deadline_sec=float(_int("RESPONSE_DEADLINE_SEC", 240)),
+        rate_user_max=_int("RATE_USER_MAX", 30),
+        rate_user_window_sec=_int("RATE_USER_WINDOW_SEC", 600),
+        rate_daily_max=_int("RATE_DAILY_MAX", 3000),
         llm_provider=provider,
         llm_model=_str("LLM_MODEL", "claude-opus-5-5"),
         llm_api_key=api_key,

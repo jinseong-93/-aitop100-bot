@@ -23,6 +23,7 @@ from .eventlog import EventLog
 from .guard import Guard, injection_note
 from .kakao import CallbackResult, KakaoClient
 from .menu import Menu
+from .ratelimit import DAILY, RateLimiter
 
 log = logging.getLogger("bot.handler")
 
@@ -58,6 +59,7 @@ class Handler:
         guard: Guard | None = None,
         max_concurrency: int = 8,
         deadline_sec: float = 240.0,
+        limiter: RateLimiter | None = None,
     ) -> None:
         self._kakao = client
         self._agent = agent
@@ -66,6 +68,7 @@ class Handler:
         self._guard = guard or Guard()
         self._sem = asyncio.Semaphore(max_concurrency)
         self._deadline_sec = deadline_sec
+        self._limiter = limiter or RateLimiter(0, 0, 0)  # 기본은 제한 없음
 
         self._seen: OrderedDict[str, None] = OrderedDict()
         self._user_locks: dict[str, list] = {}  # user -> [Lock, 사용 중인 task 수]
@@ -85,6 +88,11 @@ class Handler:
             if self._is_duplicate(msg_id):
                 log.info("중복 메시지 무시 id=%s", msg_id)
                 self._events.write("skip", reason="duplicate", event=t, id=msg_id)
+                return
+            user = d.get("botUserKey") or d.get("botGroupKey") or "unknown"
+            limited = self._limiter.check(user)
+            if limited:
+                self._spawn(self._reply_limited(d, msg_id, user, limited))
                 return
             received = asyncio.get_running_loop().time()
             self._spawn(self._process_message(d, msg_id, received))
@@ -162,6 +170,23 @@ class Handler:
             meta["output_flags"] = out_flags
             status = "output_blocked"
         return kakao.text_response(out_text, qrs), meta, status
+
+    async def _reply_limited(self, d: dict[str, Any], msg_id: str, user: str, scope: str) -> None:
+        """속도 제한: LLM을 부르지 않고 안내만 (비용 0)."""
+        first_daily = scope == DAILY and not self._limiter.daily_tripped
+        if first_daily:
+            self._limiter.daily_tripped = True
+            log.warning("하루 전체 상한 %d건 도달 — 이후 메시지는 안내 문구로만 응답", self._limiter.daily_max)
+            self._events.write("limit", scope="daily", count=self._limiter.daily_count)  # 워치독이 알림
+        text = self._menu.daily_limited if scope == DAILY else self._menu.rate_limited
+        reply = _OneShotReply(self._kakao, d["callbackToken"], msg_id)
+        try:
+            result = await reply.send(kakao.text_response(text))
+        except Exception:
+            log.exception("제한 안내 전송 실패 id=%s", msg_id)
+            result = None
+        self._events.write("message_out", id=msg_id, user=user, status=f"rate_limited_{scope}",
+                           latency_ms=0, callback=result.as_log() if result else None)
 
     # ── 인사 ──────────────────────────────────────────────────────
     async def _greet(self, event: str, d: dict[str, Any], user: str | None) -> None:
