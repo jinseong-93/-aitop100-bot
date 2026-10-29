@@ -197,6 +197,44 @@ class HandlerTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.client.texts().count("DAILY"), 2)
         self.assertEqual(len(self.events_of("limit")), 1)  # 알림용 이벤트는 하루 1회
 
+    def menu_with_card(self):
+        from dataclasses import replace
+        from bot.menu import _norm
+        return replace(MENU, menu_title="메뉴", menu_description="골라 주세요",
+                       menu_buttons=[kakao.button("재고 조회", message_text="재고 알려줘")],
+                       menu_keywords=frozenset({_norm("메뉴"), _norm("도움말")}))
+
+    async def test_menu_keyword_no_llm(self):
+        agent = FakeAgent()
+        h = Handler(self.client, agent, self.menu_with_card(), self.events)
+        h.on_dispatch(msg(1, text=" 메뉴 "))
+        h.on_dispatch(msg(2, text="도움말!"))
+        await self.drain(h)
+        self.assertEqual(agent.log, [])  # LLM 호출 없음
+        for _, resp in self.client.calls:
+            card = resp["template"]["outputs"][0]["textCard"]
+            self.assertEqual(card["buttons"][0]["messageText"], "재고 알려줘")
+        self.assertEqual({e["status"] for e in self.events_of("message_out")}, {"menu"})
+
+    async def test_menu_card_on_first_turn_only(self):
+        class FirstTurnAgent(FakeAgent):
+            def __init__(self):
+                super().__init__()
+                self.n = 0
+
+            async def run(self, user, text, note=None):
+                self.n += 1
+                return AgentReply(text="답", meta={"first_turn": self.n == 1})
+
+        h = Handler(self.client, FirstTurnAgent(), self.menu_with_card(), self.events)
+        h.on_dispatch(msg(1, text="안녕"))
+        await self.drain(h)
+        h.on_dispatch(msg(2, text="광어"))
+        await self.drain(h)
+        first, second = (r["template"]["outputs"] for _, r in self.client.calls)
+        self.assertEqual([next(iter(o)) for o in first], ["simpleText", "textCard"])
+        self.assertEqual([next(iter(o)) for o in second], ["simpleText"])
+
     async def test_dispatch_never_raises(self):
         h = self.make()
         h.on_dispatch({"op": 0, "s": 1, "t": "MESSAGE_CREATE", "d": None})

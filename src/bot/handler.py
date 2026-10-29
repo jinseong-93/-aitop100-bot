@@ -149,6 +149,9 @@ class Handler:
 
     async def _respond(self, user: str, text: str) -> tuple[dict, dict, str]:
         """(SkillResponse, meta, status)"""
+        if self._menu.is_menu_request(text):  # "메뉴"·"도움말" 등 → LLM 없이 메뉴 카드 (빠르고 비용 0)
+            return kakao.skill_response([self._menu.menu_card()], self._menu.quick_replies), {"menu": True}, "menu"
+
         checked = self._guard.check_input(text)
         if checked.flags:
             log.info("입력 가드 플래그 %s", checked.flags)
@@ -170,7 +173,13 @@ class Handler:
         if out_flags:
             meta["output_flags"] = out_flags
             status = "output_blocked"
-        return kakao.text_response(out_text, qrs), meta, status
+        response = kakao.text_response(out_text, qrs)
+        # 첫 대화: 답변 아래에 메뉴 카드 (말풍선 3개 한도 안에서만)
+        outputs = response["template"]["outputs"]
+        if meta.get("first_turn") and self._menu.menu_on_first_turn and self._menu.has_menu_card                 and len(outputs) < kakao.MAX_OUTPUTS:
+            outputs.append(self._menu.menu_card())
+            meta["menu_card"] = True
+        return response, meta, status
 
     async def _reply_limited(self, d: dict[str, Any], msg_id: str, user: str, scope: str) -> None:
         """속도 제한: LLM을 부르지 않고 안내만 (비용 0)."""
