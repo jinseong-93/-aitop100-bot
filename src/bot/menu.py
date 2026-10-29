@@ -52,8 +52,6 @@ def load_menu(path: Path = MENU_PATH) -> Menu:
             qrs.append(kakao.quick_reply(item["label"], item.get("message")))
         else:
             raise ConfigError(f"menu.json quick_replies 항목 형식 오류: {item!r}")
-    if len(qrs) == 1:
-        log.warning("menu.json quick_replies가 1개뿐 — 채널채팅에서 1개는 표시되지 않았음, 2개 이상 권장")
     if len(qrs) > kakao.MAX_QUICK_REPLIES:
         raise ConfigError(f"menu.json quick_replies는 최대 {kakao.MAX_QUICK_REPLIES}개")
     return Menu(quick_replies=qrs, greet_first_message=bool(data.get("greet_first_message", True)), **texts)

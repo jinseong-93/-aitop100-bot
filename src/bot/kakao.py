@@ -26,11 +26,9 @@ SIMPLE_TEXT_FOLD = 500           # 이 길이를 넘으면 카톡에서 '전체 
 BUTTON_LABEL_MAX = 14
 BUTTON_LABEL_MAX_HORIZONTAL = 8  # 가로 2개 배치 시
 # [NOTE] 퀵리플라이 label 길이 제한은 문서에 없다. 버튼과 같은 14자로 자른다.
-# [NOTE] 채널채팅 퀵리플라이 실측 (2026-10-29):
-#   - 모바일에서만 보이고 PC 카톡에는 표시되지 않는다 → 모든 기능은 타이핑으로도 동작해야 한다.
-#   - 1개만 넣으면 표시되지 않았다 → 2개 이상 넣는다.
-#   - messageText를 무시하고 label이 그대로 발화로 전송된다 → label 자체를 봇이 알아듣는 말로 쓴다.
-#     (카드 버튼의 messageText는 정상 동작)
+# [NOTE] 채널채팅 퀵리플라이 실측 (2026-10-29): 문서 형식 그대로 보내고 콜백도 200/errorCount 0이지만
+#   PC·모바일 모두 화면에 표시되지 않았다 (에코·LLM, 1개·3개 모두). 원인 미상.
+#   → 퀵리플라이에 의존하지 않는다. 메뉴 버튼이 필요하면 카드 버튼(PC·모바일 모두 표시 확인됨)을 쓴다.
 QUICK_REPLY_LABEL_MAX = 14
 CARD_TITLE_MAX = 50
 BASIC_CARD_DESC_MAX = 230
@@ -141,11 +139,11 @@ def list_card(header: str, items: list[dict], buttons: list[dict] | None = None,
 
 
 def quick_reply(label: str, message_text: str | None = None) -> dict:
-    """채널채팅에서는 label이 그대로 전송되므로 messageText도 label과 같게 맞춘다."""
-    label = truncate(label, QUICK_REPLY_LABEL_MAX)
-    if message_text and message_text != label:
-        log.warning("퀵리플라이 messageText는 채널채팅에서 무시됨 — label '%s'이 전송됩니다", label)
-    return {"label": label, "action": "message", "messageText": label}
+    return {
+        "label": truncate(label, QUICK_REPLY_LABEL_MAX),
+        "action": "message",
+        "messageText": message_text or label,
+    }
 
 
 def quick_replies(*labels: str | tuple[str, str]) -> list[dict]:
