@@ -1,0 +1,13 @@
+.env
+logs/
+*.db
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+knowledge/raw/
+data/
+*.db-wal
+*.db-shm
+*.pem
+*.tmp

@@ -1,0 +1,9 @@
+[Unit]
+Description=AI_TOP_100 bot watchdog (health check + alert)
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/aitop100
+ExecStart=/home/ubuntu/aitop100/.venv/bin/python scripts/watchdog.py
+TimeoutStartSec=30

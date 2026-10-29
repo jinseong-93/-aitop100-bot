@@ -1,0 +1,25 @@
+[Unit]
+Description=AI_TOP_100 KakaoTalk bot (gateway worker)
+After=network-online.target
+Wants=network-online.target
+# 재시작 횟수 제한 없음 (심사 기간 무중단)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/aitop100
+Environment=PYTHONUNBUFFERED=1
+# .env는 앱이 직접 읽는다 (EnvironmentFile을 쓰지 않음: 따옴표 해석 차이 방지)
+ExecStart=/home/ubuntu/aitop100/.venv/bin/bot
+Restart=always
+RestartSec=5
+# 종료 코드 2 = 게이트웨이 close 4001(토큰)/4003(페이로드)/4004(중복 연결) → 재시도 금지. 워치독이 알림.
+RestartPreventExitStatus=2
+# 종료 시 진행 중인 답장을 기다리는 시간 (handler.aclose grace 10s + 여유)
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
