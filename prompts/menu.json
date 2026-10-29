@@ -1,6 +1,6 @@
 {
   "_comment": "대회 당일 교체. quick_replies는 최대 10개, label은 짧게(14자 이하). 퀵리플라이는 PC 카톡에 안 보이므로 모든 기능은 타이핑으로도 동작해야 함.",
-  "greeting": "안녕하세요! 교동마을·갯마을 조합 업무 도우미입니다.\n무엇을 도와드릴까요?",
+  "greeting": "안녕하세요! 교동마을·갯마을 조합 업무 도우미 두마을비서입니다.",
   "greet_first_message": true,
   "quick_replies": [
     { "label": "도움말", "message": "무엇을 할 수 있나요?" }
