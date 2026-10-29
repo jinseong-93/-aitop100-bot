@@ -34,22 +34,60 @@ class Endpoint:
 
 # ── 당일 채울 부분 ───────────────────────────────────────────────────
 ENDPOINTS: list[Endpoint] = [
-    # 예시 (당일 실제 스펙으로 교체):
-    # Endpoint(
-    #     name="get_inventory",
-    #     description="품목별 현재 재고를 조회한다.",
-    #     method="GET", path="/inventory",
-    #     input_schema={"type": "object", "properties": {"item": {"type": "string"}}},
-    # ),
-    # Endpoint(
-    #     name="create_order",
-    #     description="주문을 등록한다.",
-    #     method="POST", path="/orders",
-    #     input_schema={"type": "object", "properties": {
-    #         "item": {"type": "string"}, "quantity": {"type": "integer"}},
-    #         "required": ["item", "quantity"]},
-    #     mutating=True,
-    # ),
+    Endpoint(
+        name="get_inventory",
+        description=(
+            "조합의 실시간 재고를 조회한다 (운영진 액션 서버). 재고·주문 가능 여부 질문에는 이 도구를 우선 쓴다. "
+            "coop: gyodong(교동마을 농산물) | gaet(갯마을 수산물). item: 품목 코드(CABBAGE 배추, SWEET_POTATO 고구마, "
+            "APPLE 사과, CRAB 꽃게, ABALONE 전복, MIXED_FISH 잡어) — 생략하면 전체. "
+            "응답 items의 status가 estimated면 추정치이므로 확정 재고가 아니라고 반드시 밝힌다. 같은 품목도 등급(grade)별로 나뉜다."
+        ),
+        method="GET", path="/inventory",
+        input_schema={"type": "object", "properties": {
+            "coop": {"type": "string", "enum": ["gyodong", "gaet"]},
+            "item": {"type": "string", "description": "품목 코드 (대문자 영문)"},
+        }, "required": ["coop"]},
+    ),
+    Endpoint(
+        name="create_order",
+        description=(
+            "주문을 등록한다. 고객 이름·전화·주소, 품목 코드·등급·수량·단위(kg|box), 접수 채널이 모두 필요하다. "
+            "box 환산은 교동 배추만 1box=10kg이 확정이고 다른 품목은 kg으로 주문한다. "
+            "409 INSUFFICIENT_STOCK이면 available_kg을 사용자 단위로 환산해 안내한다."
+        ),
+        method="POST", path="/orders",
+        input_schema={"type": "object", "properties": {
+            "coop": {"type": "string", "enum": ["gyodong", "gaet"]},
+            "customer": {"type": "object", "properties": {
+                "name": {"type": "string"}, "phone": {"type": "string"}, "address": {"type": "string"}},
+                "required": ["name", "phone", "address"]},
+            "lines": {"type": "array", "items": {"type": "object", "properties": {
+                "item": {"type": "string"}, "grade": {"type": "string"},
+                "quantity": {"type": "number"}, "unit": {"type": "string", "enum": ["kg", "box"]}},
+                "required": ["item", "quantity", "unit"]}},
+            "channel": {"type": "string", "enum": ["phone", "sms", "kakao", "band", "web"],
+                        "description": "이 챗봇으로 받은 주문은 kakao"},
+            "requested_delivery_date": {"type": "string", "description": "YYYY-MM-DD"},
+            "memo": {"type": "string"},
+        }, "required": ["coop", "customer", "lines", "channel"]},
+        mutating=True,
+    ),
+    Endpoint(
+        name="update_order_status",
+        description=(
+            "주문 상태를 바꾼다. 순서: received → confirmed → shipped, 또는 cancelled. "
+            "취소 시 reason 필수: out_of_stock | weather_no_catch | customer_request | quality_issue | other. "
+            "응답의 notified_customer가 false면 고객에게 자동 통보되지 않은 것이므로, 고객 연락이 필요하다고 반드시 안내한다."
+        ),
+        method="PATCH", path="/orders/{order_id}",
+        input_schema={"type": "object", "properties": {
+            "order_id": {"type": "string", "description": "예: GD-20261029-0031"},
+            "status": {"type": "string", "enum": ["confirmed", "shipped", "cancelled"]},
+            "reason": {"type": "string",
+                       "enum": ["out_of_stock", "weather_no_catch", "customer_request", "quality_issue", "other"]},
+        }, "required": ["order_id", "status"]},
+        mutating=True,
+    ),
 ]
 # ──────────────────────────────────────────────────────────────────
 

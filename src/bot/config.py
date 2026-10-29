@@ -132,6 +132,8 @@ def load_config(env_file: Path | None = None, *, require_bot_token: bool = True)
         action_server_base_url=_str("ACTION_SERVER_BASE_URL"),
         action_server_api_key=_str("ACTION_SERVER_API_KEY"),
         action_server_auth_header=_str("ACTION_SERVER_AUTH_HEADER", "Authorization"),
-        action_server_auth_scheme=_str("ACTION_SERVER_AUTH_SCHEME", "Bearer"),
+        # none: 토큰만 그대로 보냄 (예: X-Team-Token: abc)
+        action_server_auth_scheme="" if _str("ACTION_SERVER_AUTH_SCHEME", "Bearer").lower() in ("none", "-")
+        else _str("ACTION_SERVER_AUTH_SCHEME", "Bearer"),
         action_server_timeout_sec=float(_int("ACTION_SERVER_TIMEOUT_SEC", 15)),
     )
