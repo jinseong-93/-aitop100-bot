@@ -15,6 +15,8 @@ DEFAULTS = {
     "fallback_timeout": "답변을 준비하는 데 시간이 오래 걸리고 있어요. 잠시 후 다시 한 번 말씀해 주세요.",
     "fallback_error": "일시적인 오류가 발생했어요. 잠시 후 다시 시도해 주세요.",
     "blocked": "그 요청은 도와드릴 수 없어요. 조합 업무에 관해 물어봐 주세요.",
+    "rate_limited": "메시지가 너무 많이 들어와서 잠시 쉬어 갈게요. 몇 분 뒤에 다시 말씀해 주세요.",
+    "daily_limited": "오늘은 이용량이 많아 답변이 어려워요. 급한 일은 조합 사무실로 연락해 주세요.",
 }
 
 
@@ -24,6 +26,8 @@ class Menu:
     fallback_timeout: str
     fallback_error: str
     blocked: str
+    rate_limited: str
+    daily_limited: str
     quick_replies: list[dict] = field(default_factory=list)  # 이미 kakao.quick_reply 형식
     greet_first_message: bool = True  # 채널채팅은 입장 이벤트가 안 와서 첫 답변 앞에 인사말을 붙인다
 
