@@ -28,7 +28,7 @@ echo "== 전송"
 "${SSH[@]}" 'set -e; mkdir -p ~/aitop100 && cd ~/aitop100 &&
   rm -rf src scripts prompts knowledge tests deploy &&
   tar xzf /tmp/aitop100.tgz -C ~/aitop100 && rm /tmp/aitop100.tgz &&
-  find deploy scripts -type f \( -name "*.sh" -o -name "*.service" -o -name "*.timer" -o -name "*.py" \) -exec sed -i "s/\$//" {} +'  # Windows 편집기 CRLF 방지
+  find deploy scripts -type f \( -name "*.sh" -o -name "*.service" -o -name "*.timer" -o -name "*.py" \) -exec sed -i "s/\r\$//" {} +'  # Windows 편집기 CRLF 방지
 
 if [ "$WITH_ENV" = 1 ]; then
   echo "== .env 전송"
