@@ -78,4 +78,4 @@
 - [x] 디브리프 5장(설계·안전장치) 초안 → `plan/debrief.md` (당일 1·2·3·4·6·7·8장과 5.2 액션 서버 도구, 5.6 통과 결과 채우기)
 
 ## 9. 당일
-`plan/RUNBOOK.md`(시간표·인터뷰 질문) + `plan/day-of-swap.md`(교체 파일·명령) + CLAUDE.md 9장(**예상·임의 데이터 금지**).
+`plan/D-DAY.md`(최종 점검·당일 프롬프트 팩·컷오프) + `plan/RUNBOOK.md`(시간표·인터뷰 질문) + `plan/day-of-swap.md`(교체 파일·명령) + CLAUDE.md 9장(**예상·임의 데이터 금지**).
