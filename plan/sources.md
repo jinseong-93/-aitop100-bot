@@ -14,7 +14,7 @@
 | 프로모션 | 프로모션 마스터 (원장 6코드·미등록 목록·체험단·중복 매트릭스·보상 쿠폰 CARE·미적용 판정 절차) | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/B-ulVcMRgNHbtfLjVugzvw.zip | raw/프로모션/마스터/ | 프로모션/프로모션_마스터.md |
 | 상품 | 로트 원장 · 출고 검사 기록 (+ 성적서 팩스 사본) | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/5qStcfJN45yTNkUI8SYD0w.zip | raw/상품/검사기록/ | 상품/로트_원장_출고검사.md |
 | 상품 | 상품 상세페이지 (게재 3종) | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/4d_vVDlhO9Ir9fzafgolCQ.html | raw/상품/상품_상세페이지.html | 상품/상품_상세페이지.md |
-| 프로모션 | 광고 배너 5건 + 관리 화면 사진 | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/5ntdEl3V2kPEg8P1VLM-zQ.zip | raw/프로모션/배너/ | (정리 예정) |
+| 프로모션 | 광고 배너 5건 + 관리 화면 사진 | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/5ntdEl3V2kPEg8P1VLM-zQ.zip | raw/프로모션/배너/ | 프로모션/광고_배너.md |
 | 개인정보 | 개인정보 처리방침 (제1~25조) | 이민준 | https://t1.kakaocdn.net/aitop100/aitop100/dist/LpLUt34eYoT64SKCMlBpvg.html | raw/개인정보/ | 개인정보/개인정보_처리방침.md |
 | 체험 | 체험 프로그램 안내 팜플렛 | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/-QhnujYhuarbyi-lt-APhw.zip | raw/체험/팜플렛/ | 체험/체험_프로그램_팜플렛.md |
 | 위탁 | 수산물 위탁 판매 계약서 (제1~17조) | 홍이장 (11:22) | https://t1.kakaocdn.net/aitop100/aitop100/dist/VPaqTY6ACayEeUct0aT6aw.pdf | raw/위탁/위탁_계약서.pdf | 위탁/수산물_위탁_판매_계약서.md |
