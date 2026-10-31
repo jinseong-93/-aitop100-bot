@@ -19,6 +19,7 @@ from .config import ConfigError
 from .llm import LLM
 from .memory import Memory
 from .tools import ToolRegistry
+from .tools.action_server import current_test_case, find_test_case_id
 
 log = logging.getLogger("bot.agent")
 
@@ -54,13 +55,15 @@ def load_system_prompt(path: Path) -> str:
 
 def _now_context() -> str:
     now = datetime.now(KST)
-    return f"현재 시각: {now:%Y-%m-%d} ({WEEKDAYS[now.weekday()]}) {now:%H:%M} 한국 시간"
+    return (f"서버 시각: {now:%Y-%m-%d} ({WEEKDAYS[now.weekday()]}) {now:%H:%M} 한국 시간. "
+            "대화에 상담 인입 일시가 주어지면 그 일시를 오늘로 보고 기간·기한을 계산한다.")
 
 
 class LLMAgent:
     def __init__(self, llm: LLM, registry: ToolRegistry, memory: Memory, system_prompt: str, *,
                  max_tool_rounds: int = 6, refusal_text: str = "그 요청은 도와드릴 수 없어요.",
-                 empty_text: str = kakao.EMPTY_FALLBACK, greeting: str | None = None) -> None:
+                 empty_text: str = kakao.EMPTY_FALLBACK, greeting: str | None = None,
+                 default_test_case: str | None = None) -> None:
         self._llm = llm
         self._tools = registry
         self._memory = memory
@@ -69,8 +72,24 @@ class LLMAgent:
         self._refusal_text = refusal_text
         self._empty_text = empty_text
         self._greeting = greeting  # 채널채팅은 입장 이벤트가 안 와서 첫 메시지 답변 앞에 붙인다
+        self._default_tc = default_test_case
+
+    def _test_case(self, user_key: str, text: str) -> str | None:
+        """이번 메시지에 TC ID가 있으면 그것, 없으면 이 사용자의 직전 TC ID.
+        새 TC ID가 오면 다른 케이스이므로 대화 기억을 비운다 (앞 케이스 대화가 섞이지 않게)."""
+        found = find_test_case_id(text)
+        prev = self._memory.test_case(user_key)
+        if found and found != prev:
+            if prev:
+                log.info("새 TC %s (이전 %s) — 대화 기억 초기화 user=%s", found, prev, user_key)
+                self._memory.clear(user_key)
+            self._memory.set_test_case(user_key, found)
+            return found
+        return prev or self._default_tc
 
     async def run(self, user_key: str, text: str, *, note: str | None = None) -> AgentReply:
+        tc = self._test_case(user_key, text)
+        current_test_case.set(tc)  # 이 task 안의 액션 API 호출에 TC 헤더로 붙는다
         history = self._memory.history(user_key)
         first_turn = not history
         messages: list[dict[str, Any]] = [*history, {"role": "user", "content": text}]
@@ -128,6 +147,7 @@ class LLMAgent:
         return AgentReply(text=out, meta={
             "agent": "llm", "model": model, "rounds": rounds, "stop_reason": stop_reason,
             "refusal": refusal, "first_turn": first_turn, "noted": bool(note), "tools": tool_log, "usage": usage,
+            "test_case": tc,
         })
 
 

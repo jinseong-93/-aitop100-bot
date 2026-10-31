@@ -63,6 +63,8 @@ class Config:
     action_server_auth_header: str
     action_server_auth_scheme: str
     action_server_timeout_sec: float
+    action_spec_path: Path          # OpenAPI 명세 → 도구 자동 생성 (없으면 ENDPOINTS만)
+    action_test_case_id: str        # 대화에서 TC ID를 못 찾았을 때 쓸 값 (로컬 연습용. 서버에서는 비워 둔다)
 
     def __repr__(self) -> str:  # 실수로 config를 통째로 로그에 찍어도 비밀값이 새지 않게
         return (
@@ -143,4 +145,6 @@ def load_config(env_file: Path | None = None, *, require_bot_token: bool = True)
         action_server_auth_scheme="" if _str("ACTION_SERVER_AUTH_SCHEME", "Bearer").lower() in ("none", "-")
         else _str("ACTION_SERVER_AUTH_SCHEME", "Bearer"),
         action_server_timeout_sec=float(_int("ACTION_SERVER_TIMEOUT_SEC", 15)),
+        action_spec_path=_path("ACTION_SPEC_PATH", "prompts/action_api.json"),
+        action_test_case_id=_str("ACTION_TEST_CASE_ID"),
     )

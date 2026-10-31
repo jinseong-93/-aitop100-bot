@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 
 from bot.agent import LLMAgent, load_system_prompt
+from bot.config import ROOT
 from bot.config import ConfigError
 from bot.knowledge import KnowledgeBase
 from bot.llm import LLMResponse, ToolCall
@@ -78,7 +79,7 @@ class AgentTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.text, "안녕하세요")
         self.assertEqual(self.mem.history("u1"), [{"role": "user", "content": "hi"},
                                                   {"role": "assistant", "content": "안녕하세요"}])
-        self.assertIn("현재 시각", llm.calls[0][2])
+        self.assertIn("서버 시각", llm.calls[0][2])
 
     async def test_tool_loop(self):
         llm = FakeLLM([("", [("echo", {"x": 1}), ("echo", {"x": 2})]), ("결과입니다", [])])
@@ -230,7 +231,7 @@ class ActionServerTest(unittest.IsolatedAsyncioTestCase):
         ]
         reg = ToolRegistry()
         self.assertEqual(action_server.register(reg, client, eps), 2)
-        self.assertIn("[상태 변경]", reg.specs()[1]["description"])
+        self.assertIn("[접수]", reg.specs()[1]["description"])
 
         r = await reg.execute("get_item", {"item_id": "A1", "detail": "y"})
         self.assertTrue(r.ok)
@@ -247,6 +248,68 @@ class ActionServerTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_no_client_no_tools(self):
         self.assertEqual(action_server.register(ToolRegistry(), None), 0)
+
+    async def test_openapi_tools_and_tc_header(self):
+        server, eps = action_server.load_openapi(ROOT / "prompts" / "action_api.json")
+        self.assertTrue(server.startswith("https://"))
+        by = {e.name: e for e in eps}
+        self.assertEqual(len(eps), 40)                       # API-01~40 (초기화 API는 operationId가 달라 제외)
+        self.assertNotIn("reset", " ".join(by))
+        self.assertEqual(by["api_11"].query_params, ("order_no",))
+        self.assertTrue(by["api_29"].mutating and not by["api_07"].mutating)
+
+        seen = []
+
+        def h(req):
+            seen.append(req)
+            if req.url.path == "/api/orders/999":
+                return httpx.Response(404)
+            return httpx.Response(200, json={"ok": True})
+
+        client = action_server.ActionServerClient(server, "aitop100_x", transport=httpx.MockTransport(h))
+        reg = ToolRegistry()
+        action_server.register(reg, client, eps)
+
+        r = await reg.execute("api_07", {"order_no": "100100003"})
+        self.assertFalse(r.ok)                                # TC ID 없으면 호출하지 않는다
+        self.assertEqual(seen, [])
+
+        token = action_server.current_test_case.set("L-03")
+        try:
+            await reg.execute("api_11", {"order_no": "100100004"})
+            self.assertEqual(str(seen[-1].url), server + "/api/shipments?order_no=100100004")
+            self.assertEqual(seen[-1].headers["X-Aitop100-Test-Case-Id"], "L-03")
+            self.assertEqual(seen[-1].headers["Authorization"], "Bearer aitop100_x")
+
+            await reg.execute("api_24", {"order_no": "1001", "new_address": "경기 성남시"})
+            self.assertEqual(seen[-1].url.path, "/api/orders/1001/address-change-requests")
+            self.assertEqual(json.loads(seen[-1].content), {"new_address": "경기 성남시"})
+
+            r = await reg.execute("api_07", {"order_no": "999"})
+            self.assertIn("대상 없음", r.content)
+        finally:
+            action_server.current_test_case.reset(token)
+        await client.aclose()
+
+
+class TestCaseIdTest(unittest.TestCase):
+    def test_find(self):
+        f = action_server.find_test_case_id
+        self.assertEqual(f("X-Aitop100-Test-Case-Id: Y-24"), "Y-24")
+        self.assertEqual(f("TC ID: R-05-a 입니다"), "R-05-a")
+        self.assertEqual(f("[L-03] 주소 바꿔주세요"), "L-03")
+        self.assertIsNone(f("로트 KD-WTM-370624-03, SKU WTM-STD-8, 주문 100100033, PAY-3706-0003, MB-77016"))
+        self.assertIsNone(f("주소 잘못 넣었어요"))
+
+    def test_new_case_clears_memory(self):
+        mem = Memory(":memory:", 10)
+        agent = LLMAgent(None, ToolRegistry(), mem, "sys")  # type: ignore[arg-type]
+        self.assertEqual(agent._test_case("u", "TC ID: L-03"), "L-03")
+        mem.append("u", "질문", "답")
+        self.assertEqual(agent._test_case("u", "그 다음 질문"), "L-03")
+        self.assertTrue(mem.has_history("u"))
+        self.assertEqual(agent._test_case("u", "TC ID: L-05"), "L-05")
+        self.assertFalse(mem.has_history("u"))
 
 
 class PromptTest(unittest.TestCase):

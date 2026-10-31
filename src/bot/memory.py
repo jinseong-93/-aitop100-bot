@@ -21,6 +21,8 @@ class Memory:
             " ts REAL NOT NULL, user_text TEXT NOT NULL, bot_text TEXT NOT NULL)"
         )
         self._db.execute("CREATE INDEX IF NOT EXISTS ix_turns_user ON turns(user_key, id)")
+        # 사용자별 현재 TC ID (심사: 한 계정으로 여러 케이스를 이어서 보낼 수 있다)
+        self._db.execute("CREATE TABLE IF NOT EXISTS cases (user_key TEXT PRIMARY KEY, test_case_id TEXT NOT NULL)")
         self._db.commit()
         self.turns = turns
 
@@ -48,6 +50,16 @@ class Memory:
 
     def clear(self, user_key: str) -> None:
         self._db.execute("DELETE FROM turns WHERE user_key=?", (user_key,))
+        self._db.commit()
+
+    def test_case(self, user_key: str) -> str | None:
+        row = self._db.execute("SELECT test_case_id FROM cases WHERE user_key=?", (user_key,)).fetchone()
+        return row[0] if row else None
+
+    def set_test_case(self, user_key: str, test_case_id: str) -> None:
+        self._db.execute("INSERT INTO cases(user_key, test_case_id) VALUES (?,?) "
+                         "ON CONFLICT(user_key) DO UPDATE SET test_case_id=excluded.test_case_id",
+                         (user_key, test_case_id))
         self._db.commit()
 
     def close(self) -> None:

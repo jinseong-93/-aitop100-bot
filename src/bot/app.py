@@ -54,14 +54,20 @@ def build_agent(cfg: Config, menu: Menu, *, memory: Memory | None = None) -> Age
     bundle = AgentBundle(agent=None, guard=guard, registry=registry, knowledge=kb)  # type: ignore[arg-type]
 
     action_client = None
-    if cfg.action_server_base_url:
+    endpoints = list(action_server.ENDPOINTS)
+    spec_server = ""
+    if cfg.action_spec_path.exists():
+        spec_server, spec_eps = action_server.load_openapi(cfg.action_spec_path)
+        endpoints += spec_eps
+    base_url = cfg.action_server_base_url or spec_server
+    if base_url and cfg.action_server_api_key:
         action_client = action_server.ActionServerClient(
-            cfg.action_server_base_url, cfg.action_server_api_key,
+            base_url, cfg.action_server_api_key,
             auth_header=cfg.action_server_auth_header, auth_scheme=cfg.action_server_auth_scheme,
             timeout_sec=cfg.action_server_timeout_sec,
         )
         bundle._closers.append(action_client.aclose)
-    n_action = action_server.register(registry, action_client)
+    n_action = action_server.register(registry, action_client, endpoints)
     log.info("도구 %d개 등록: %s (액션 서버 %d개)", len(registry.names()), registry.names(), n_action)
 
     memory = memory or Memory(cfg.memory_db, cfg.memory_turns)
@@ -77,5 +83,6 @@ def build_agent(cfg: Config, menu: Menu, *, memory: Memory | None = None) -> Age
         max_tool_rounds=cfg.max_tool_rounds,
         refusal_text=menu.blocked,
         greeting=menu.greeting if menu.greet_first_message else None,
+        default_test_case=cfg.action_test_case_id or None,
     )
     return bundle
