@@ -31,6 +31,10 @@
 | 배송 | 정기배송(구독) 약관 | 이민준 | https://t1.kakaocdn.net/aitop100/aitop100/dist/m1SLEboPRfEAY8Y90ZFzMQ.html | raw/배송/정기배송_약관.html | 배송/정기배송_약관.md |
 | 규정 | 조합 운영 규정 (조합 규정집, 제1~29조) | 이민준 | https://t1.kakaocdn.net/aitop100/aitop100/dist/pysSXW5mY9eWWv6tMsrihA.pdf | raw/규정/조합_규정집.pdf | 규정/조합_운영_규정.md |
 | 상품 | 품목별 SKU 카탈로그 (상품 원장) | 박수복 (11:36) | https://t1.kakaocdn.net/aitop100/aitop100/dist/Yku9ZG2eH3PsliWC0108RA.html | raw/상품/SKU_카탈로그.html | 상품/품목별_SKU_카탈로그.md |
+| 상품 | 교동마을 작황·재해 기록 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/ZvkCmo83NoMZZ9jC-261Xg.xlsx | raw/상품/작황_재해_기록.xlsx | 상품/교동마을_작황_재해_기록.md |
+| 상품 | 농산 시즌 캘린더 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/_uHi0aiIW__PSHbihlOOmQ.zip | raw/상품/시즌/ | 상품/농산_시즌_캘린더.md |
+| 배송 | 시원배송 결항·집하 기록 | 구방만 | https://t1.kakaocdn.net/aitop100/aitop100/dist/hlI1ZFiRXl4sgzAw6HF52Q.zip | raw/배송/결항기록/ | 배송/시원배송_결항_집하_기록.md |
+| 프로모션 | 조합원 가입 안내 (리플렛) | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/AQ_znwGwujW6X3lemUNJxw.zip | raw/프로모션/리플렛/ | 프로모션/조합원_가입_안내.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
@@ -57,6 +61,4 @@
 | 외부 조합원 규정집 (제5조 추천) / 조합원 가입 안내 리플렛 | 프로모션 마스터 |
 | 조직 관계도(조합·갯마을·택배사·인플루언서) | 로트 원장 §3 |
 | 박스 동봉 안내문(보관법·CS 연락처·접수 기한) | 로트 원장 §3 |
-| 교동마을 농산 시즌 캘린더 / 작황·재해 기록 / 갯마을 조업·입고 기록 | 로트 원장 §4·§5.1 |
-| 시원배송 결항·집하 기록 (구방만 기사 쪽) | 박수복 (11:05) |
 | 조합 운영 규정 제17·18조 (위탁 상품 응대·정산 분리) | 위탁 계약서 제3조 |
