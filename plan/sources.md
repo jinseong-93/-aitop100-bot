@@ -35,6 +35,7 @@
 | 상품 | 농산 시즌 캘린더 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/_uHi0aiIW__PSHbihlOOmQ.zip | raw/상품/시즌/ | 상품/농산_시즌_캘린더.md |
 | 배송 | 시원배송 결항·집하 기록 | 구방만 | https://t1.kakaocdn.net/aitop100/aitop100/dist/hlI1ZFiRXl4sgzAw6HF52Q.zip | raw/배송/결항기록/ | 배송/시원배송_결항_집하_기록.md |
 | 프로모션 | 조합원 가입 안내 (리플렛) | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/AQ_znwGwujW6X3lemUNJxw.zip | raw/프로모션/리플렛/ | 프로모션/조합원_가입_안내.md |
+| 상품 | 방제일지·PHI 안전사용기간 대장 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/Hj1zGIAFSFLkJv-2_0Womg.xlsx | raw/상품/방제일지.xlsx | 상품/방제일지_PHI.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
