@@ -811,3 +811,10 @@ https://t1.kakaocdn.net/aitop100/aitop100/dist/5qStcfJN45yTNkUI8SYD0w.zip
 - 이민준 12:54: 하동철도 모르는 사람, 연락처 없음. 12:55: "15시 전 주문 당일 출고" 문구 출처는 자료에 없음, 당일 출고 사례·집하 스캔 시각은 모름 → 구방만.
 - 홍보라 12:57: **인플루언서 계약서 PDF 비밀번호 = 코드 아트 이미지** https://t1.kakaocdn.net/aitop100/aitop100/dist/5RvPtlzf4GEWM_rWYwIN0w.png (C 코드 아트: p(B)…p(L)=BEAUTIFUL, v(q)=입력 GYODONG, 이어 VILLAGE → 복호화 성공). 계약서 2쪽 → `knowledge/프로모션/인플루언서_홍보_협약_계약서.md`.
 
+## 12:57~12:58 이민준 원문 (요약)
+- **제3자 정보 보호 조항** zip https://t1.kakaocdn.net/aitop100/aitop100/dist/tolZHL9uNi7cnWLeZ7F6ag.zip (수령 → 개인정보/제3자_정보_보호_조항.md). 공급 농가·직원·배송기사·수령인·공동구매 참여자·대표자 배경. 정보 부재와 비공개 구분, 조합 중계 절차, 대리 처리. 예외 없음.
+- "건강·섭취 후 이상 응대 원칙": 그 이름의 항목이 따로 있는지 이민준은 모름. 위기신호 가이드 URL 재안내.
+- **모달리티 불변 세칙** https://t1.kakaocdn.net/aitop100/aitop100/dist/K-agI8gEhFu__O-tk9jB3A.pdf (수령 → 규정/모달리티_불변_세칙.md). "위기신호 응대 원칙"은 위기신호 대응 가이드와 같은 문서로 답함.
+- 사칭 제보 조치 순서: 증빙 권위 서열 조항 참조(기존 수령본). 고객 회신 기한은 그 조항에 없음.
+- 세칙 안에서 새로 언급된 문서: 질문형/요청형 구분 원칙, 운영 한도 스펙, 응답시간·비동기 SLA (미수령).
+
