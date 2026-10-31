@@ -38,6 +38,9 @@
 | 상품 | 방제일지·PHI 안전사용기간 대장 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/Hj1zGIAFSFLkJv-2_0Womg.xlsx | raw/상품/방제일지.xlsx | 상품/방제일지_PHI.md |
 | 위탁 | 갯마을 수산 성어기·냉동 공급표 | 홍이장 | https://t1.kakaocdn.net/aitop100/aitop100/dist/DdTVsYgd8Z7paIu7CDy80g.xlsx | raw/위탁/수산_성어기_공급표.xlsx | 위탁/갯마을_수산_성어기_공급표.md |
 | 배송 | 박스 동봉 안내문(신·구판) + 포장 작업 기준 | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/8ek7PyR2Wswkv1-lhU4N9Q.zip | raw/배송/동봉안내/ | 배송/박스_동봉_안내문.md |
+| 상품 | 가격 정책 시트 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/Ie3zrtH6ln3ZjNREFRYQlQ.zip | raw/상품/가격/ | 상품/가격_정책_시트.md |
+| 체험 | 교동마을 체험 운영 기준 | 김청년 (11:51) | https://t1.kakaocdn.net/aitop100/aitop100/dist/mD9Z9ob30jaT111iWMF4fg.zip | raw/체험/운영기준/ | 체험/체험_운영_기준.md |
+| 상품 | 상품 라벨 확인 안내 + 라벨 사진 | 홍이장 (11:52) | https://t1.kakaocdn.net/aitop100/aitop100/dist/MJUWHYnwsJsywd-tLNkhSA.zip | raw/위탁/라벨/ | 상품/상품_라벨_확인_안내.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
