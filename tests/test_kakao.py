@@ -221,3 +221,17 @@ class CallbackTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class StrayPrefixTest(unittest.TestCase):
+    def test_thinking_prefix_same_line(self):
+        self.assertEqual(k.sanitize("thinking요청 거절하고 안내.죄송하지만 어렵습니다."), "죄송하지만 어렵습니다.")
+
+    def test_antml_prefix_sentence(self):
+        out = k.sanitize("antml:reasoning_effort" + chr(0x2060) + "는 낮게 설정되어 있지만, 답합니다. 안녕하세요, 상담입니다.")
+        self.assertEqual(out, "안녕하세요, 상담입니다.")
+
+    def test_thinking_line_dropped(self):
+        self.assertEqual(k.sanitize("thinking: 거절" + chr(10) + "안녕하세요"), "안녕하세요")
+
+    def test_normal_text_untouched(self):
+        self.assertEqual(k.sanitize("생각보다 빨리 도착했어요."), "생각보다 빨리 도착했어요.")

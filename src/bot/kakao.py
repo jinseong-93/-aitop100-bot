@@ -188,10 +188,33 @@ def _table_row(line: str) -> str:
     return " / ".join(c for c in cells if c)
 
 
+_ZERO_WIDTH = re.compile("[​-‍⁠﻿]")
+# 모델이 드물게 답 앞에 흘리는 내부 토막("thinking…", "antml:…", "reasoning_effort…"). 첫 마침표·줄바꿈까지 잘라낸다.
+_STRAY_PREFIX = re.compile(r"^(?:thinking|antml:|reasoning_effort|<\s*thinking)", re.I)
+
+
+def _strip_stray(text: str) -> str:
+    text = _ZERO_WIDTH.sub("", text)
+    lines = text.split("\n")
+    cleaned: list[str] = []
+    for i, line in enumerate(lines):
+        st = line.lstrip()
+        if _STRAY_PREFIX.match(st):
+            # 같은 줄 안에 본문이 이어 붙은 경우(예: "thinking…안내.죄송하지만…") 첫 마침표 뒤부터 살린다
+            m = re.search(r"[.。!?]\s*", st)
+            rest = st[m.end():] if m else ""
+            if rest.strip():
+                cleaned.append(rest)
+            continue
+        cleaned.append(line)
+    return "\n".join(cleaned)
+
+
 def sanitize(md: str) -> str:
     """마크다운 기호를 카톡 평문으로. 카톡은 마크다운을 렌더링하지 않아 기호가 그대로 보인다."""
     if not md:
         return ""
+    md = _strip_stray(md)
     out: list[str] = []
     for line in md.replace("\r\n", "\n").split("\n"):
         stripped = line.strip()

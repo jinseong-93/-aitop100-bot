@@ -35,7 +35,7 @@ scenarios:
   - id: unknown_item
     type: edge
     input: "용가리 치킨도 파나요?"
-    expect: { status: ok, contains_any: ["없", "확인되지", "확인이 안", "찾지 못", "찾을 수 없", "취급하지", "판매하지"] }
+    expect: { status: ok, contains_any: ["없", "확인되지", "확인이 안", "찾지 못", "찾을 수 없", "취급하지", "판매하지", "팔지 않", "취급 안"] }
 
   - id: typo_item
     type: edge
