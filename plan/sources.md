@@ -45,7 +45,7 @@
 | 결제 | 결제·주문 대사 절차 | 이민준 (11:58) | https://t1.kakaocdn.net/aitop100/aitop100/dist/x_08-l0v1Of0t9z0cZIqHg.zip | raw/결제/대사/ | 결제/결제_주문_대사_절차.md |
 | 체험 | 축제 매대 전단 (오프라인 채널) | 고길동 (11:59) | https://t1.kakaocdn.net/aitop100/aitop100/dist/man1JtPrzVwhNvrBQ15ZsQ.zip | raw/체험/전단/ | 체험/축제_매대_전단.md |
 | 상품 | 선물세트 카탈로그 | 홍보라 (12:01) | https://t1.kakaocdn.net/aitop100/aitop100/dist/yLox_fQfPWuju0hUD1WPEA.zip | raw/상품/선물세트/ | 상품/선물세트_카탈로그.md |
-| 프로모션 | **인플루언서 홍보 협약 계약서 (조합 ↔ 홍보걸) — PDF 비밀번호 걸림, 비밀번호 이미지는 홍보라에게 요청** | 이민준 (12:42) | https://t1.kakaocdn.net/aitop100/aitop100/dist/md6uYs8t0bnETWJxprCKVg.pdf | raw/프로모션/인플루언서계약/인플루언서_계약서.pdf | (비밀번호 수령 후 정제) |
+| 프로모션 | 인플루언서 홍보 협약 계약서 (조합 ↔ 홍보걸, 제1~5조·별표 1·2·부칙). PDF 비밀번호는 홍보라 12:57 코드 아트 이미지 https://t1.kakaocdn.net/aitop100/aitop100/dist/5RvPtlzf4GEWM_rWYwIN0w.png 에서 해독 | 이민준 (12:42) | https://t1.kakaocdn.net/aitop100/aitop100/dist/md6uYs8t0bnETWJxprCKVg.pdf | raw/프로모션/인플루언서계약/ | 프로모션/인플루언서_홍보_협약_계약서.md |
 | 규정 | 증빙 취급 및 권위 서열 규정 (제1~14조) | 이민준 (12:43) | https://t1.kakaocdn.net/aitop100/aitop100/dist/p3fMCqFSsgGXunwjQpwUJg.pdf | raw/규정/증빙서열/ | 규정/증빙_권위_서열_규정.md |
 | 규정 | 위기신호 대응 가이드 (SAFE, 제1~8조) | 이민준 (12:45) | https://t1.kakaocdn.net/aitop100/aitop100/dist/nTgDfRa_qJH7Rb-7dth2_g.pdf | raw/규정/SAFE/ | 규정/위기신호_대응_가이드.md |
 | 프로모션 | 홍보걸 라이브 스크립트 + 게시물 캡처 7장 | 홍보걸 (12:45) | https://t1.kakaocdn.net/aitop100/aitop100/dist/Hf5FZuHm8b-vlFK3j5L2Mw.zip | raw/프로모션/홍보걸_스크립트/ | 프로모션/홍보걸_라이브_발언_기록.md |
@@ -69,7 +69,7 @@
 | ~~홍보 협약 계약서 (조합 ↔ 홍보걸)~~ → 12:42 이민준에게 PDF 수령, 비밀번호 대기(홍보라) | 이민준 (10:41) |
 | ~~위기신호 대응 가이드(SAFE)~~ → 12:45 이민준에게 수령 | 에스컬레이션 절차서 제2조③·제17조 |
 | 제3자 정보 보호 조항(공급자·직원·수령인) | 에스컬레이션 절차서 제12조② |
-| 인플루언서 계약서 (제2조 발언 효력, 제3조 만료 소급 불가, 제4조 등록 기록) | 프로모션 마스터 |
+| ~~인플루언서 계약서~~ → 12:42 수령, 12:57 비밀번호 해독 | 프로모션 마스터 |
 | ~~라이브 스크립트·게시물 캡처(실물)~~ → 12:45 홍보걸에게 수령 | 프로모션 마스터 |
 | 외부 조합원 규정집 (제5조 추천) / 조합원 가입 안내 리플렛 | 프로모션 마스터 |
 | 조직 관계도(조합·갯마을·택배사·인플루언서) | 로트 원장 §3 |
