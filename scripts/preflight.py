@@ -70,8 +70,19 @@ async def check_action_server(cfg) -> None:
     if not cfg.action_server_base_url:
         rec("WARN", "액션 서버", "ACTION_SERVER_BASE_URL 미설정 (대회 당일 필수 연동)")
         return
-    if not action_server.ENDPOINTS:
-        rec("WARN", "액션 서버", "ENDPOINTS 비어 있음 — 도구가 등록되지 않음")
+    n_spec = 0
+    if cfg.action_spec_path.exists():
+        try:
+            n_spec = len(action_server.load_openapi(cfg.action_spec_path)[1])
+        except Exception as e:  # 명세가 깨져 있으면 시작 시 도구 생성이 실패한다
+            rec("FAIL", "액션 서버 명세", f"{cfg.action_spec_path}: {type(e).__name__}: {e}")
+    n_tools = n_spec + len(action_server.ENDPOINTS)
+    if not n_tools:
+        rec("WARN", "액션 서버", "도구 0개 — 명세(ACTION_SPEC_PATH)도 ENDPOINTS도 없음")
+    else:
+        rec("PASS", "액션 서버 도구", f"{n_tools}개 (명세 {n_spec} + 수동 {len(action_server.ENDPOINTS)})")
+    if not cfg.action_server_api_key:
+        rec("FAIL", "액션 서버 토큰", "ACTION_SERVER_API_KEY 미설정")
     # 엔드포인트는 호출하지 않는다 (대회 측 시스템에 자동 요청 금지). 연결만 확인.
     try:
         async with httpx.AsyncClient(timeout=cfg.action_server_timeout_sec) as c:
