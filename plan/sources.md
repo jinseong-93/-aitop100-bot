@@ -36,6 +36,7 @@
 | 배송 | 시원배송 결항·집하 기록 | 구방만 | https://t1.kakaocdn.net/aitop100/aitop100/dist/hlI1ZFiRXl4sgzAw6HF52Q.zip | raw/배송/결항기록/ | 배송/시원배송_결항_집하_기록.md |
 | 프로모션 | 조합원 가입 안내 (리플렛) | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/AQ_znwGwujW6X3lemUNJxw.zip | raw/프로모션/리플렛/ | 프로모션/조합원_가입_안내.md |
 | 상품 | 방제일지·PHI 안전사용기간 대장 | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/Hj1zGIAFSFLkJv-2_0Womg.xlsx | raw/상품/방제일지.xlsx | 상품/방제일지_PHI.md |
+| 위탁 | 갯마을 수산 성어기·냉동 공급표 | 홍이장 | https://t1.kakaocdn.net/aitop100/aitop100/dist/DdTVsYgd8Z7paIu7CDy80g.xlsx | raw/위탁/수산_성어기_공급표.xlsx | 위탁/갯마을_수산_성어기_공급표.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
