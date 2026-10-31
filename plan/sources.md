@@ -44,6 +44,7 @@
 | 규정 | 영업일·공휴일 달력 | 이민준 | https://t1.kakaocdn.net/aitop100/aitop100/dist/wvjSeGJRPI1_F47BlDcEDw.zip | raw/규정/달력/ | 규정/영업일_공휴일_달력.md |
 | 결제 | 결제·주문 대사 절차 | 이민준 (11:58) | https://t1.kakaocdn.net/aitop100/aitop100/dist/x_08-l0v1Of0t9z0cZIqHg.zip | raw/결제/대사/ | 결제/결제_주문_대사_절차.md |
 | 체험 | 축제 매대 전단 (오프라인 채널) | 고길동 (11:59) | https://t1.kakaocdn.net/aitop100/aitop100/dist/man1JtPrzVwhNvrBQ15ZsQ.zip | raw/체험/전단/ | 체험/축제_매대_전단.md |
+| 상품 | 선물세트 카탈로그 | 홍보라 (12:01) | https://t1.kakaocdn.net/aitop100/aitop100/dist/yLox_fQfPWuju0hUD1WPEA.zip | raw/상품/선물세트/ | 상품/선물세트_카탈로그.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
