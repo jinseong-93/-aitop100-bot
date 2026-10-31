@@ -163,14 +163,20 @@ class KnowledgeBase:
             "results": [{"source": n, **rec} for _, n, rec in hits[:limit]],
         }
 
-def inline_text(root: Path) -> str:
-    """knowledge/ 아래 텍스트 자료(md·txt, raw 제외) 전체를 시스템 프롬프트에 붙일 한 덩어리로.
-    자료가 작을 때 검색 도구 왕복 없이 바로 답하게 해 응답 속도를 줄인다 (KNOWLEDGE_INLINE)."""
-    parts = []
+def inline_text(root: Path, exclude: list[str] | None = None) -> tuple[str, list[str]]:
+    """knowledge/ 아래 텍스트 자료(md·txt, raw 제외)를 시스템 프롬프트에 붙일 한 덩어리로.
+    자료가 작을 때 검색 도구 왕복 없이 바로 답하게 해 응답 속도를 줄인다 (KNOWLEDGE_INLINE).
+    exclude(상대 경로 glob)에 걸린 큰 원장·표는 빼고 그 경로 목록을 돌려준다 — knowledge_search로 찾게 한다."""
+    import fnmatch
+    parts, skipped = [], []
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
         if (not path.is_file() or path.name.startswith(".") or path.suffix.lower() not in TEXT_EXT
                 or any(p in SKIP_DIRS for p in rel.parts[:-1])):
             continue
-        parts.append(f"<자료 파일=\"{rel.as_posix()}\">\n{path.read_text(encoding='utf-8').strip()}\n</자료>")
-    return "\n\n".join(parts)
+        name = rel.as_posix()
+        if any(fnmatch.fnmatch(name, pat) for pat in (exclude or [])):
+            skipped.append(name)
+            continue
+        parts.append(f"<자료 파일=\"{name}\">\n{path.read_text(encoding='utf-8').strip()}\n</자료>")
+    return "\n\n".join(parts), skipped
