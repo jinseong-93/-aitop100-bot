@@ -53,6 +53,21 @@ def load_system_prompt(path: Path) -> str:
     return text
 
 
+_IMAGE_URL = re.compile(r"https?://\S+?\.(?:jpe?g|png|gif|webp)(?:\?\S*)?(?=\s|$)", re.I)
+MAX_IMAGES = 3
+
+
+def _user_content(text: str) -> str | list[dict[str, Any]]:
+    """메시지에 이미지 URL이 있으면 이미지 블록으로 함께 보낸다 (심사 메시지에 'image: URL' 형태로 올 수 있음).
+    대화 기억에는 텍스트만 남긴다."""
+    urls = _IMAGE_URL.findall(text or "")[:MAX_IMAGES]
+    if not urls:
+        return text
+    blocks: list[dict[str, Any]] = [{"type": "image", "source": {"type": "url", "url": u}} for u in urls]
+    blocks.append({"type": "text", "text": text})
+    return blocks
+
+
 def _now_context() -> str:
     now = datetime.now(KST)
     return (f"서버 시각: {now:%Y-%m-%d} ({WEEKDAYS[now.weekday()]}) {now:%H:%M} 한국 시간. "
@@ -92,7 +107,7 @@ class LLMAgent:
         current_test_case.set(tc)  # 이 task 안의 액션 API 호출에 TC 헤더로 붙는다
         history = self._memory.history(user_key)
         first_turn = not history
-        messages: list[dict[str, Any]] = [*history, {"role": "user", "content": text}]
+        messages: list[dict[str, Any]] = [*history, {"role": "user", "content": _user_content(text)}]
         if note:
             messages.append(self._llm.system_note(note))
         specs = self._tools.specs()
