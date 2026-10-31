@@ -20,6 +20,8 @@
 | 위탁 | 수산물 위탁 판매 계약서 (제1~17조) | 홍이장 (11:22) | https://t1.kakaocdn.net/aitop100/aitop100/dist/VPaqTY6ACayEeUct0aT6aw.pdf | raw/위탁/위탁_계약서.pdf | 위탁/수산물_위탁_판매_계약서.md |
 | 위탁 | 수산물 중량·자연감량 허용치 (제1~12조) | 홍이장 | https://t1.kakaocdn.net/aitop100/aitop100/dist/z2NxycW6tXpuTLaXUW9GsA.zip | raw/위탁/자연감량/ | 위탁/수산물_중량_자연감량_허용치.md |
 | 체험 | 과거 행사 목록 | 김청년 | https://t1.kakaocdn.net/aitop100/aitop100/dist/L9jWZnudmLmB93svQTbnEw.xlsx | raw/체험/과거_행사_목록.xlsx | 체험/과거_행사_목록.md |
+| 위탁 | 갯마을 조업·입고 기록 | 홍이장 | https://t1.kakaocdn.net/aitop100/aitop100/dist/MatemuULfW2nG1dnufufsA.xlsx | raw/위탁/조업_입고_기록.xlsx | 위탁/갯마을_조업_입고_기록.md |
+| 배송 | 산지 캘린더·기상 운영 기준 + 사실 일지 | 홍이장 | https://t1.kakaocdn.net/aitop100/aitop100/dist/DI_nOipTMUa7snyu_7PWrw.zip | raw/배송/캘린더/ | 배송/산지_캘린더_기상운영기준.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
