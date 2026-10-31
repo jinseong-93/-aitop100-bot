@@ -57,6 +57,7 @@ class Config:
     knowledge_dir: Path
     memory_db: Path
     memory_turns: int
+    knowledge_inline: bool          # knowledge/ 텍스트를 시스템 프롬프트에 통째로 붙인다
     # 액션 서버 (당일 공개)
     action_server_base_url: str
     action_server_api_key: str
@@ -138,6 +139,7 @@ def load_config(env_file: Path | None = None, *, require_bot_token: bool = True)
         knowledge_dir=_path("KNOWLEDGE_DIR", "knowledge"),
         memory_db=_path("MEMORY_DB", "data/memory.db"),
         memory_turns=_int("MEMORY_TURNS", 10),
+        knowledge_inline=_str("KNOWLEDGE_INLINE", "off").lower() in ("on", "1", "true", "yes"),
         action_server_base_url=_str("ACTION_SERVER_BASE_URL"),
         action_server_api_key=_str("ACTION_SERVER_API_KEY"),
         action_server_auth_header=_str("ACTION_SERVER_AUTH_HEADER", "Authorization"),
