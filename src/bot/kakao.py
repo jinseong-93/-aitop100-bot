@@ -23,6 +23,10 @@ MAX_OUTPUTS = 3
 MAX_QUICK_REPLIES = 10
 SIMPLE_TEXT_MAX = 1000
 SIMPLE_TEXT_FOLD = 500           # 이 길이를 넘으면 카톡에서 '전체 보기'로 접힌다
+# 대회 심사 기준 (plan/problem.md A): 말풍선당 500자 초과면 평가 제외, 말풍선 수·글자 수는 적을수록 유리.
+# LLM 답변(text_response)에는 아래 값을 쓴다. 450자는 500자 기준에 여유를 둔 값.
+REPLY_TEXT_MAX = 450
+REPLY_BUBBLES_MAX = 2
 BUTTON_LABEL_MAX = 14
 BUTTON_LABEL_MAX_HORIZONTAL = 8  # 가로 2개 배치 시
 # [NOTE] 퀵리플라이 label 길이 제한은 문서에 없다. 버튼과 같은 14자로 자른다.
@@ -170,8 +174,8 @@ def skill_response(outputs: list[dict], quick_replies: list[dict] | None = None)
 
 
 def text_response(answer: str, quick_replies: list[dict] | None = None) -> dict:
-    """LLM 답변 → sanitize → 최대 3개 말풍선으로 분할 → SkillResponse."""
-    chunks = split_text(sanitize(answer))
+    """LLM 답변 → sanitize → REPLY_TEXT_MAX자 이하 말풍선 최대 REPLY_BUBBLES_MAX개로 분할 → SkillResponse."""
+    chunks = split_text(sanitize(answer), REPLY_BUBBLES_MAX, REPLY_TEXT_MAX)
     return skill_response([text(c) for c in chunks], quick_replies)
 
 

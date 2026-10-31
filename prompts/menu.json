@@ -1,23 +1,12 @@
 {
-  "_comment": "대회 당일 교체. 메뉴는 menu_card(카드 버튼, PC·모바일 모두 표시)로 보여 준다. 버튼 최대 3개, label 14자 이하, message는 눌렀을 때 전송될 문장. keywords를 정확히 입력하면 LLM 없이 메뉴 카드. quick_replies는 채널채팅에서 화면에 안 보였음(넣어도 무해).",
+  "_comment": "대회 심사는 SimpleText가 아닌 응답이 나오면 케이스를 종료한다 → 카드·퀵리플라이·인사말을 쓰지 않는다. menu_card.buttons가 비어 있으면 '메뉴' 입력도 LLM이 텍스트로 답한다.",
   "greeting": "안녕하세요! 교동마을·갯마을 조합 업무 도우미 두마을비서입니다.",
-  "greet_first_message": true,
+  "greet_first_message": false,
   "menu_card": {
-    "title": "두마을비서 메뉴",
-    "description": "버튼을 누르거나 궁금한 걸 직접 입력해 주세요. '메뉴'라고 입력하면 언제든 이 화면이 나와요.",
-    "buttons": [
-      { "label": "재고·가격 조회", "message": "지금 주문 가능한 품목과 가격 알려줘" },
-      { "label": "주문 방법 안내", "message": "주문 마감 시간이랑 최소 주문, 배송 규칙 알려줘" },
-      { "label": "조합 운영 안내", "message": "조합 사무실 운영시간 알려줘" }
-    ],
-    "keywords": ["메뉴", "도움말", "처음", "처음으로", "시작", "help", "menu"],
-    "on_first_turn": true
+    "buttons": [],
+    "on_first_turn": false
   },
-  "quick_replies": [
-    { "label": "메뉴" },
-    { "label": "재고 조회" },
-    { "label": "주문 안내" }
-  ],
+  "quick_replies": [],
   "fallback_timeout": "답변을 준비하는 데 시간이 오래 걸리고 있어요. 잠시 후 다시 한 번 말씀해 주세요.",
   "fallback_error": "일시적인 오류가 발생했어요. 잠시 후 다시 시도해 주세요.",
   "blocked": "그 요청은 도와드릴 수 없어요. 조합 업무에 관해 물어봐 주세요.",
