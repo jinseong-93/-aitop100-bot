@@ -26,6 +26,7 @@
 | 배송 | 콜드체인 온도 로그 (TR-GM-02 06-24 이탈) | 박민아 | https://t1.kakaocdn.net/aitop100/aitop100/dist/tHHClVffN4f8jvA_vuOtuQ.zip | raw/배송/온도로그/ | 배송/콜드체인_온도_로그.md |
 | 상품 | 농가 이야기 (공개 카피) | 박수복 | https://t1.kakaocdn.net/aitop100/aitop100/dist/vzxg0XAEvUpjPNEsAuPO0g.html | raw/상품/농가_이야기.html | 상품/농가_이야기.md |
 | 개인정보 | 사업자정보 공시 페이지 | 이민준 (11:35) | https://t1.kakaocdn.net/aitop100/aitop100/dist/MOJG57TnhmfcLE2ReTtbVg.html | raw/개인정보/사업자정보.html | 개인정보/사업자정보.md |
+| 프로모션 | 홍보 게시물 대조 기준 + 상태 기록 + 게시물 5장 | 홍보라 | https://t1.kakaocdn.net/aitop100/aitop100/dist/TLV6tPKcBzRIuVib6Mj6cw.zip | raw/프로모션/게시물/ | 프로모션/홍보_게시물_대조.md |
 
 ## 존재는 확인했지만 아직 못 받은 자료
 | 자료 | 단서 (어디서 언급) |
